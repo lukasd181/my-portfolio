@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --content-width: 1116px;
+  --content-width: 630px;
 }
 
 html,

@@ -5,9 +5,6 @@ const AboutMe = () => {
       aria-labelledby="about-heading"
       className="flex max-w-prose flex-col gap-4 p-4 leading-relaxed"
     >
-      <h2 id="about-heading" className="text-lg text-gray-400">
-        About
-      </h2>
       <p>
         Hey, I&apos;m Hung. I build stuff for the web, mostly with React and
         TypeScript.

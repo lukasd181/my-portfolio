@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import WebNavBar from "@/components/WebNavBar";
+import NameBanner from "@/components/NameBanner";
 import "./globals.css";
+import NavBar from "@/components/NavBar";
 
 export const metadata: Metadata = {
   title: "my-portfolio",
@@ -15,9 +16,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <div className="flex min-h-screen w-full flex-col lg:flex-row justify-start">
-          <WebNavBar />
-          <main className="lg:max-w-(--content-width)">{children}</main>
+        <div className="flex min-h-screen w-auto flex-col lg:flex-row lg:mx-[24px] justify-center">
+          <div className="contents lg:flex lg:flex-col">
+            <NameBanner />
+            <NavBar />
+          </div>
+
+          <main className="max-w-(--content-width)">{children}</main>
         </div>
       </body>
     </html>

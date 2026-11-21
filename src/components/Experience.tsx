@@ -55,10 +55,6 @@ const Experience = () => {
       aria-labelledby="exp-heading"
       className="flex flex-col gap-8 p-4"
     >
-      <h2 id="exp-heading" className="text-lg text-gray-400">
-        Experience
-      </h2>
-
       <div className="flex flex-col">
         {jobs.map((job, index) => (
           <div
