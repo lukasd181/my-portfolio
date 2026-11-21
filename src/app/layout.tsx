@@ -15,7 +15,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <div className="flex h-full w-full flex-col lg:flex-row justify-start">
+        <div className="flex min-h-screen w-full flex-col lg:flex-row justify-start">
           <WebNavBar />
           <main className="lg:max-w-(--content-width)">{children}</main>
         </div>
