@@ -152,7 +152,7 @@ function visibleWords(sheet: HTMLElement) {
   return words;
 }
 
-// Copies every visible word, icon and flame into a fixed layer at its exact spot and spirals each
+// Copies every visible word, icon, flame and photo into a fixed layer at its exact spot and spirals each
 // one into the hole, nearest first. The layer sits under the hole (see `.swallowed` in globals.css),
 // so everything vanishes into it. Returns a function that removes the layer.
 function flyingWords(sheet: HTMLElement, hole: Hole, words: Word[]) {
@@ -188,6 +188,15 @@ function flyingWords(sheet: HTMLElement, hole: Hole, words: Word[]) {
     layer.append(copy);
     const stop = mountFlame(copy.querySelector("canvas")!, copy.querySelector<HTMLElement>(".fire-glow")!);
     if (stop) stopFlames.push(stop);
+    pieces.push({ el: copy, cx: r.left + r.width / 2, cy: r.top + r.height / 2 });
+  }
+  // The photo flies in with its frame (its caption is copied with the words).
+  for (const photo of sheet.querySelectorAll<HTMLElement>("[data-photo]")) {
+    const r = photo.getBoundingClientRect();
+    if (!r.width || r.bottom < 0 || r.top > innerHeight) continue;
+    const copy = photo.cloneNode(true) as HTMLElement;
+    copy.style.cssText = `position:absolute;left:${r.left}px;top:${r.top}px;width:${r.width}px`;
+    layer.append(copy);
     pieces.push({ el: copy, cx: r.left + r.width / 2, cy: r.top + r.height / 2 });
   }
   document.body.append(layer);
