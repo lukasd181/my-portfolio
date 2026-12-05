@@ -4,7 +4,7 @@ const AboutMe = () => {
       id="about"
       className="flex max-w-prose scroll-mt-16 flex-col gap-4 p-4 leading-relaxed lg:scroll-mt-12"
     >
-      <h2 className="font-mono text-xs tracking-widest text-muted uppercase">
+      <h2 className="squiggle font-mono text-xs tracking-widest text-muted uppercase">
         About
       </h2>
       <p>

@@ -9,6 +9,8 @@
   --rule: #e7e5e4;
   --accent: #c2410c;
   --spotlight: rgb(194 65 12 / 0.08);
+  /* Behind the paper sheet: the painted sky's color, shown until Sky.tsx draws. */
+  --page: #a9cbec;
 }
 
 .dark {
@@ -19,6 +21,7 @@
   --rule: #2e2b29;
   --accent: #fb923c;
   --spotlight: rgb(251 146 60 / 0.07);
+  --page: #161514;
 }
 
 /* Mono text uses Tailwind's default system monospace stack. */
@@ -54,9 +57,98 @@
   }
 }
 
+/* The sky already lights the page in light mode. */
+:root:not(.dark) .spotlight {
+  display: none;
+}
+
+/* Squigglevision boil from SquiggleFilter.tsx. */
+@utility squiggle {
+  filter: url(#squiggle);
+}
+
+/* Once the black hole starts eating, the real page hides behind its flying copy (swallow.ts),
+   and only the hole stays, lifted above the copy (z-index 40) so the pieces vanish into it. */
+.swallowed {
+  background: transparent;
+}
+
+.swallowed > * {
+  visibility: hidden;
+}
+
+.swallowed [data-black-hole] {
+  visibility: visible;
+  position: relative;
+  z-index: 45;
+}
+
+/* On desktop the sticky sidebar is its own stacking context, so it has to rise too. */
+.swallowed [data-sidebar] {
+  z-index: 45;
+}
+
+/* "oops. undo?" on top of deep space: crayon handwriting that boils like the rest of the page. */
+.oops {
+  position: fixed;
+  z-index: 50;
+  left: 50%;
+  bottom: calc(9% + env(safe-area-inset-bottom));
+  translate: -50% 0;
+  rotate: -3deg;
+  white-space: nowrap;
+  padding: 6px 12px;
+  cursor: pointer;
+  /* The Gaegu family is set by swallow.ts, which loads the font. */
+  font: 700 32px/1 cursive;
+  color: #fdf8ee;
+  text-shadow:
+    0 0 14px rgb(190 170 255 / 0.55),
+    0 2px 12px rgb(4 3 16 / 0.9);
+  filter: url(#squiggle);
+  transition: rotate 0.2s, scale 0.2s;
+
+  &:hover {
+    rotate: 2deg;
+    scale: 1.08;
+  }
+
+  &:focus-visible {
+    outline: 2px dashed #fdf8ee;
+    outline-offset: 6px;
+    border-radius: 8px;
+  }
+
+  & svg path {
+    fill: none;
+    stroke: #fdf8ee;
+    stroke-linecap: round;
+  }
+
+  & .oops-arrow {
+    display: inline-block;
+    width: 0.78em;
+    height: 0.78em;
+    margin-right: 0.22em;
+    vertical-align: -0.08em;
+    stroke-width: 9;
+  }
+
+  & .oops-line {
+    position: absolute;
+    left: 6%;
+    bottom: -4px;
+    width: 88%;
+    height: 10px;
+    overflow: visible;
+    stroke-width: 2.5;
+    opacity: 0.85;
+  }
+}
+
 @layer base {
   body {
-    background-color: var(--color-paper);
+    background-color: var(--page);
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;

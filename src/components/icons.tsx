@@ -15,6 +15,7 @@ const Icon = ({
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
+    className="squiggle"
   >
     {children}
   </svg>
