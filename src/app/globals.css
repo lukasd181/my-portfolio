@@ -1,11 +1,79 @@
 @import "tailwindcss";
 
-@theme {
-  --content-width: 630px;
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --paper: #faf9f6;
+  --ink: #1c1917;
+  --muted: #6b6560;
+  --rule: #e7e5e4;
+  --accent: #c2410c;
+  --spotlight: rgb(194 65 12 / 0.08);
 }
 
-html,
-body {
-  width: 100vw;
-  min-height: 100vh;
+.dark {
+  color-scheme: dark;
+  --paper: #161514;
+  --ink: #e7e5e4;
+  --muted: #a8a29e;
+  --rule: #2e2b29;
+  --accent: #fb923c;
+  --spotlight: rgb(251 146 60 / 0.07);
+}
+
+/* Mono text uses Tailwind's default system monospace stack. */
+@theme inline {
+  --content-width: 630px;
+  --sidebar-width: 280px;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+}
+
+/* Spotlight.tsx sets --x and --y; until the mouse moves, the glow sits off-screen. */
+@utility spotlight {
+  position: fixed;
+  inset: 0;
+  /* Above the sticky nav's solid background, so the glow lights it too. */
+  z-index: 20;
+  pointer-events: none;
+  background: radial-gradient(
+    600px circle at var(--x, -100vw) var(--y, 0),
+    var(--spotlight),
+    transparent 70%
+  );
+
+  @media (hover: none) {
+    display: none;
+  }
+}
+
+@layer base {
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
 }

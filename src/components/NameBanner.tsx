@@ -1,18 +1,23 @@
-"use client";
 const NameBanner = () => {
   return (
-    <>
-      <div className="flex flex-col justify-start p-4 pb-4 border-b border-gray-300">
-        <h1 className="text-[24px]">
-          hung duong{" "}
-          <span className="text-sm text-gray-400 font-normal">
-            {" "}
-            [:hung zuong]
-          </span>
+    <header className="mx-4 flex max-w-[calc(var(--content-width)-2rem)] flex-col gap-2 border-b border-rule pt-4 pb-5 lg:mx-0 lg:px-4">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <h1 className="font-serif text-[34px] leading-none font-medium tracking-tight">
+          hung duong
         </h1>
-        <p className="text-gray-500">software engineer</p>
+        <p className="font-mono text-[13px] text-muted">
+          /hung zuong/ <span className="font-serif text-[15px] italic">n.</span>
+        </p>
       </div>
-    </>
+      <p className="flex gap-2 leading-snug">
+        <span className="font-mono text-[13px] leading-6 text-muted">1.</span>
+        <span>a software engineer.</span>
+      </p>
+      <p className="flex gap-2 leading-snug">
+        <span className="font-mono text-[13px] leading-6 text-muted">2.</span>
+        <span>a martial arts enthusiast.</span>
+      </p>
+    </header>
   );
 };
 
