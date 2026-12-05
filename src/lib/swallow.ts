@@ -1,12 +1,10 @@
-import { Gaegu } from "next/font/google";
 import { mountDeepSpace } from "./deepSpace";
+import { mountFlame } from "./flame";
 import { createRenderer } from "./gl";
+import { loadHandwriting, undoButton } from "./undoButton";
 
 type Hole = { x: number; y: number; size: number };
 
-// Crayon handwriting for "oops. undo?". Declared here rather than in the layout, so its
-// @font-face rules ship with this lazily loaded chunk instead of every page's CSS.
-const gaegu = Gaegu({ subsets: ["latin"], weight: "700", preload: false });
 type Word = { text: string; rect: DOMRect; style: CSSStyleDeclaration };
 
 // The paper sheet, redrawn in WebGL and warped into the hole. Each pixel looks up where its paper
@@ -33,9 +31,6 @@ void main() {
   gl_FragColor = vec4(color * paper, paper);
 }`;
 
-const ARROW = `<svg class="oops-arrow" viewBox="0 0 100 100" aria-hidden="true"><path d="M78 34 C 68 14, 34 10, 20 32 C 6 56, 24 88, 52 88 C 74 88, 88 72, 86 52"/><path d="M62 30 L 80 36 L 86 16"/></svg>`;
-const UNDERLINE = `<svg class="oops-line" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 Q 15 2, 28 6 T 54 6 T 80 5 T 98 6"/></svg>`;
-
 // The black hole eats the page: the paper is dragged into it in a spiral, every word spirals in
 // on top, then deep space opens outward from the hole and the hole collapses.
 // There's no way back except reloading, via "oops. undo?".
@@ -45,7 +40,7 @@ export function swallow(hole: Hole) {
   if (!sheet || document.documentElement.dataset.swallowed) return;
   document.documentElement.dataset.swallowed = "true";
   document.documentElement.style.overflow = "hidden";
-  document.fonts.load(`700 32px ${gaegu.style.fontFamily}`); // ready by the time "oops. undo?" shows
+  loadHandwriting(); // ready by the time "oops. undo?" shows
 
   const words = still ? [] : visibleWords(sheet);
 
@@ -54,7 +49,7 @@ export function swallow(hole: Hole) {
   }));
 
   if (!still) pullPaper(sheet, hole);
-  const flying = still ? null : flyingWords(sheet, hole, words);
+  const stopFlying = still ? null : flyingWords(sheet, hole, words);
   sheet.classList.add("swallowed"); // hides the real page; the copies take its place
 
   const space = mountDeepSpace();
@@ -94,17 +89,8 @@ export function swallow(hole: Hole) {
   }
 
   setTimeout(() => {
-    flying?.remove();
-    const oops = document.createElement("button");
-    oops.type = "button";
-    oops.className = "oops";
-    oops.style.fontFamily = gaegu.style.fontFamily;
-    oops.setAttribute("aria-label", "oops. undo?");
-    oops.innerHTML = `${ARROW}oops. undo?${UNDERLINE}`;
-    oops.addEventListener("click", () => location.reload());
-    document.body.append(oops);
-    oops.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, fill: "forwards" });
-    oops.focus({ preventScroll: true });
+    stopFlying?.();
+    undoButton("oops. undo?", () => location.reload());
   }, still ? 700 : 2900);
 }
 
@@ -166,9 +152,9 @@ function visibleWords(sheet: HTMLElement) {
   return words;
 }
 
-// Copies every visible word and icon into a fixed layer at its exact spot and spirals each one
-// into the hole, nearest first. The layer sits under the hole (see `.swallowed` in globals.css),
-// so the words vanish into it.
+// Copies every visible word, icon and flame into a fixed layer at its exact spot and spirals each
+// one into the hole, nearest first. The layer sits under the hole (see `.swallowed` in globals.css),
+// so everything vanishes into it. Returns a function that removes the layer.
 function flyingWords(sheet: HTMLElement, hole: Hole, words: Word[]) {
   const layer = document.createElement("div");
   layer.setAttribute("aria-hidden", "true");
@@ -191,6 +177,19 @@ function flyingWords(sheet: HTMLElement, hole: Hole, words: Word[]) {
     layer.append(copy);
     pieces.push({ el: copy, cx: r.left + r.width / 2, cy: r.top + r.height / 2 });
   }
+  // A WebGL canvas can't be copied as a picture, so each flame gets a live copy that keeps burning,
+  // glow included, as it falls in. (Flames only show in dark mode; hidden ones have no size.)
+  const stopFlames: (() => void)[] = [];
+  for (const flame of sheet.querySelectorAll<HTMLElement>("[data-flame]")) {
+    const r = flame.getBoundingClientRect();
+    if (!r.width || r.bottom < 0 || r.top > innerHeight) continue;
+    const copy = flame.cloneNode(true) as HTMLElement;
+    copy.style.cssText = `position:absolute;left:${r.left}px;top:${r.top}px`;
+    layer.append(copy);
+    const stop = mountFlame(copy.querySelector("canvas")!, copy.querySelector<HTMLElement>(".fire-glow")!);
+    if (stop) stopFlames.push(stop);
+    pieces.push({ el: copy, cx: r.left + r.width / 2, cy: r.top + r.height / 2 });
+  }
   document.body.append(layer);
 
   const farthest = Math.max(1, ...pieces.map((p) => Math.hypot(p.cx - hole.x, p.cy - hole.y)));
@@ -210,5 +209,8 @@ function flyingWords(sheet: HTMLElement, hole: Hole, words: Word[]) {
       fill: "forwards",
     });
   }
-  return layer;
+  return () => {
+    stopFlames.forEach((stop) => stop());
+    layer.remove();
+  };
 }

@@ -7,6 +7,7 @@ import ThemeToggle from "./ThemeToggle";
 const SECTIONS = [
   { id: "about", label: "about" },
   { id: "exp", label: "exp." },
+  { id: "projects", label: "projects" },
 ];
 
 const SOCIALS = [
@@ -23,12 +24,24 @@ const NavBar = () => {
   const [active, setActive] = useState<string>();
 
   useEffect(() => {
-    // Highlights whichever section crosses a line 30% down the viewport.
+    // Highlights whichever section crosses a line 30% down the viewport. The last section is short,
+    // so it may never reach that line; reaching the bottom of the page highlights it instead.
+    const onLine = new Set<string>();
+    const update = () => {
+      const atEnd = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+      if (atEnd) return setActive(SECTIONS[SECTIONS.length - 1].id);
+      // Between sections nothing is on the line, so the last highlight stays.
+      for (const { id } of [...SECTIONS].reverse()) {
+        if (onLine.has(id)) return setActive(id);
+      }
+    };
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
+          if (entry.isIntersecting) onLine.add(entry.target.id);
+          else onLine.delete(entry.target.id);
         }
+        update();
       },
       { rootMargin: "-30% 0px -70% 0px" },
     );
@@ -36,11 +49,15 @@ const NavBar = () => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     }
-    return () => observer.disconnect();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", update);
+    };
   }, []);
 
   return (
-    <nav className="sticky top-0 z-10 flex flex-row items-center gap-5 bg-paper p-4 pt-2 lg:static lg:bg-transparent">
+    <nav className="sticky top-0 z-10 flex flex-row flex-wrap items-center gap-x-5 gap-y-2.5 bg-paper p-4 pt-2 lg:static lg:bg-transparent">
       {SECTIONS.map(({ id, label }) => (
         <button
           key={id}
@@ -52,7 +69,8 @@ const NavBar = () => {
           {label}
         </button>
       ))}
-      <span aria-hidden="true" className="h-4 w-px bg-rule" />
+      {/* A divider on phones; in the narrow desktop sidebar it breaks the icons onto their own row. */}
+      <span aria-hidden="true" className="h-4 w-px bg-rule lg:h-0 lg:basis-full" />
       {SOCIALS.map(({ href, label, Icon }) => (
         <a
           key={label}

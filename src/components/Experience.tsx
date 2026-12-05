@@ -1,3 +1,4 @@
+import Flame from "./Flame";
 import { ExternalLink } from "./icons";
 
 type Job = {
@@ -56,9 +57,12 @@ const Experience = () => {
       id="exp"
       className="flex scroll-mt-16 flex-col gap-8 p-4 lg:scroll-mt-12"
     >
-      <h2 className="squiggle font-mono text-xs tracking-widest text-muted uppercase">
-        Experience
-      </h2>
+      <div className="flex items-center gap-2">
+        <h2 className="squiggle-text font-mono text-xs tracking-widest text-muted uppercase">
+          Experience
+        </h2>
+        <Flame />
+      </div>
       <div className="flex flex-col gap-12">
         {jobs.map((job) => (
           <article key={job.company} className="flex flex-col gap-3">

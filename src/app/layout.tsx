@@ -6,7 +6,6 @@ import BlackHole from "@/components/BlackHole";
 import NavBar from "@/components/NavBar";
 import Sheet from "@/components/Sheet";
 import Sky from "@/components/Sky";
-import Spotlight from "@/components/Spotlight";
 import SquiggleFilter from "@/components/SquiggleFilter";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
@@ -43,7 +42,6 @@ export default function RootLayout({
       <body>
         <SquiggleFilter />
         <Sky />
-        <Spotlight />
         <Sheet>
           <div className="flex min-h-screen flex-col lg:flex-row lg:justify-center lg:gap-16 lg:px-6">
             <div data-sidebar className="contents lg:sticky lg:top-0 lg:flex w-(--sidebar-width) lg:shrink-0 lg:flex-col lg:self-start lg:pt-12">

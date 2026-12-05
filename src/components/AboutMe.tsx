@@ -1,12 +1,17 @@
+import Flame from "./Flame";
+
 const AboutMe = () => {
   return (
     <section
       id="about"
       className="flex max-w-prose scroll-mt-16 flex-col gap-4 p-4 leading-relaxed lg:scroll-mt-12"
     >
-      <h2 className="squiggle font-mono text-xs tracking-widest text-muted uppercase">
-        About
-      </h2>
+      <div className="flex items-center gap-2">
+        <h2 className="squiggle-text font-mono text-xs tracking-widest text-muted uppercase">
+          About
+        </h2>
+        <Flame />
+      </div>
       <p>
         Hey, I&apos;m Hung. I build stuff for the web, mostly with React and
         TypeScript.
@@ -21,10 +26,9 @@ const AboutMe = () => {
       <p>
         I&apos;m the type who notices the small stuff. A weird edge case, a
         landing page that feels a second too slow, a test build that takes too
-        long, or something that&apos;s
-        <em className="font-serif text-[1.075em] leading-none"> almost</em> right but not
-        quite. That stuff bugs me, and I&apos;ll usually just go fix it. But
-        I&apos;m not precious about it either. If it&apos;s good, it ships.
+        long, or something that&apos;s almost right but not quite. That stuff
+        bugs me, and I&apos;ll usually just go fix it. But I&apos;m not precious
+        about it either. If it&apos;s good, it ships.
       </p>
       <p>
         Outside of work, I spend a good chunk of my time on the mats training in
