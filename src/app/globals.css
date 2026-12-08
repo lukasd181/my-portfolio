@@ -3,12 +3,12 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Warm cream paper. The accent is deep enough to keep links at 4.5:1 contrast on it. */
-  --paper: #f3ecdf;
-  --ink: #1c1917;
-  --muted: #6b6560;
-  --rule: #ddd3c1;
-  --accent: #b93e0b;
+  /* Cool sketchbook paper with fountain-pen ink blue for links. */
+  --paper: #edf0f3;
+  --ink: #171a20;
+  --muted: #5b6270;
+  --rule: #d3d9e1;
+  --accent: #2b4fb0;
   /* Behind the paper sheet: the painted sky's color, shown until Sky.tsx draws. */
   --page: #a9cbec;
 }
@@ -19,7 +19,7 @@
   --ink: #e7e5e4;
   --muted: #a8a29e;
   --rule: #2e2b29;
-  --accent: #fb923c;
+  --accent: #93b4ff;
   --page: #161514;
 }
 
