@@ -3,12 +3,12 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Cool sketchbook paper with fountain-pen ink blue for links. */
+  /* Cool sketchbook paper with cherry red for links and highlights. */
   --paper: #edf0f3;
   --ink: #171a20;
   --muted: #5b6270;
   --rule: #d3d9e1;
-  --accent: #2b4fb0;
+  --accent: #cf1131;
   /* Behind the paper sheet: the painted sky's color, shown until Sky.tsx draws. */
   --page: #a9cbec;
 }
@@ -19,7 +19,7 @@
   --ink: #e7e5e4;
   --muted: #a8a29e;
   --rule: #2e2b29;
-  --accent: #93b4ff;
+  --accent: #ff4d63;
   --page: #161514;
 }
 
@@ -28,7 +28,7 @@
   --content-width: 630px;
   --sidebar-width: 280px;
 
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
 
   --color-paper: var(--paper);

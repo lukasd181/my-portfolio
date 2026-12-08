@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Newsreader } from "next/font/google";
+import { Bricolage_Grotesque, Newsreader } from "next/font/google";
 import NameBanner from "@/components/NameBanner";
 import "./globals.css";
 import BlackHole from "@/components/BlackHole";
@@ -8,8 +8,10 @@ import Sheet from "@/components/Sheet";
 import Sky from "@/components/Sky";
 import SquiggleFilter from "@/components/SquiggleFilter";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
-// One weight instead of the full variable font keeps both serif files small.
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-body",
+});
 const newsreader = Newsreader({
   subsets: ["latin"],
   weight: "500",
@@ -33,7 +35,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geist.variable} ${newsreader.variable} motion-safe:scroll-smooth`}
+      className={`${bricolage.variable} ${newsreader.variable} motion-safe:scroll-smooth`}
       suppressHydrationWarning
     >
       <head>
@@ -44,7 +46,10 @@ export default function RootLayout({
         <Sky />
         <Sheet>
           <div className="flex min-h-screen flex-col lg:flex-row lg:justify-center lg:gap-16 lg:px-6">
-            <div data-sidebar className="contents lg:sticky lg:top-0 lg:flex w-(--sidebar-width) lg:shrink-0 lg:flex-col lg:self-start lg:pt-12">
+            <div
+              data-sidebar
+              className="contents lg:sticky lg:top-0 lg:flex w-(--sidebar-width) lg:shrink-0 lg:flex-col lg:self-start lg:pt-12"
+            >
               <NameBanner />
               <NavBar />
               {/* Under the nav: in the sticky sidebar on desktop, at the top of the page (scrolling away) on phones. */}
