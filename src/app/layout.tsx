@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Newsreader } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import NameBanner from "@/components/NameBanner";
 import "./globals.css";
 import BlackHole from "@/components/BlackHole";
@@ -61,6 +62,7 @@ export default function RootLayout({
             </main>
           </div>
         </Sheet>
+        <Analytics />
       </body>
     </html>
   );
