@@ -25,6 +25,8 @@ const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t===
 export const metadata: Metadata = {
   title: "hung's portfolio",
   description: "Hung Duong's portfolio",
+  // Keep the site reachable by link but out of search results.
+  robots: { index: false },
 };
 
 export default function RootLayout({
